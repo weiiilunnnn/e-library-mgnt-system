@@ -1,3 +1,5 @@
+USE elibrarymanagementsystem3;
+
 -- 1) For each member who has borrowed more than 2 books, list the member names and the  total number of books currently on loan to them. List the results in alphabetical order of member names.
 SELECT Member.MemberName, COUNT(*) AS NumberOfBooksLoan
 FROM Member
@@ -117,3 +119,12 @@ JOIN ISBN ON Book.ISBN = ISBN.ISBN
 JOIN Loan ON LoanDetails.LoanID = Loan.LoanID
 JOIN Member ON Loan.MemberID = Member.MemberID
 WHERE LoanDetails.ReturnDate IS NULL;
+
+SELECT Member.MemberName, COUNT(*) AS NumberOfBookLoan
+FROM Member
+JOIN Loan ON Loan.MemberID = Member.MemberID
+JOIN LoanDetails ON LoanDetails.LoanID = Loan.LoanID
+GROUP BY Member.MemberName
+HAVING COUNT(*) > 2;
+
+
